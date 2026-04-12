@@ -6,10 +6,6 @@ function getcomputerchoice(){
     else if(k < b) return "Paper";
     else return "Scissors";
 }
-function gethumanchoice(){
-    let choice = prompt("Rock Paper or Scissors?");
-    return choice;
-}
 let humanscore = 0;
 let computerscore = 0;
 function playRound(humanChoice, computerChoice) {
@@ -28,25 +24,43 @@ function playRound(humanChoice, computerChoice) {
         if(computerChoice == "rock") result = -1;
         else if(computerChoice == "paper") result = 1;
     }
-    if(result == 0) return ("Tie!");
-    else if(result == -1){
-              computerscore++;
-        return ("You Lose! " + computerChoice + " beats " + humanChoice);
-    }
-    else{
-               humanscore++;
-        return ("You Win! " + humanChoice + " beats " + computerChoice);
-    }
+    // if(result == 0) return ("Tie!");
+    // else if(result == -1){
+    //           computerscore++;
+    //     return ("You Lose! " + computerChoice + " beats " + humanChoice);
+    // }
+    // else{
+    //            humanscore++;
+    //     return ("You Win! " + humanChoice + " beats " + computerChoice);
+    // }
+    return result;
 }
-function playGame(){
-    for(let i = 1; i <= 5; i++){
-        const humanSelection = gethumanchoice();
-        const computerSelection = getcomputerchoice();
-        prompt(playRound(humanSelection, computerSelection));
-    }
-    if(humanscore > computerscore) return "You are the Champion!";
-    else if(humanscore == computerscore) return "It's a Tie!";
-    else return "You lose! Better luck next time!";
-}
-prompt(playGame());
-console.log(humanscore, computerscore);
+
+const buttons = document.querySelectorAll("button");
+// buttons.forEach(button => {
+//   button.style.backgroundColor = "blue";
+// });
+const scores = document.querySelector("#scores");
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        humanChoice = button.textContent;
+        let computerChoice = getcomputerchoice();
+        let result = playRound(humanChoice, computerChoice);
+        if(result == 1) humanscore++;
+        else if(result == -1) computerscore++;
+        if(humanscore == 5) {
+            alert("You Won!");
+            humanscore = 0; computerscore = 0;
+        }
+        if(computerscore == 5){
+            alert("Computer Won!");
+            humanscore = 0; computerscore = 0;
+        } 
+        const human = document.querySelector("#human");
+        const computer = document.querySelector("#computer");
+        human.textContent = "Your score is: " + humanscore;
+        computer.textContent = "Computer's score is: " + computerscore;
+        // scores.appendChild(human);
+        // scores.appendChild(Computer);
+    });
+});
